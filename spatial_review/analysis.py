@@ -11,7 +11,7 @@ from shapely import STRtree, get_coordinates, union_all, transform
 from shapely.geometry import GeometryCollection, shape
 from shapely.validation import explain_validity
 
-CRS = 'EPSG:32611'  # WGS84 / UTM zone 11N; Calgary lies within this zone.
+CRS = 'EPSG:32611'  # Local metre projection; sample distortion is checked explicitly.
 PROJECT = Transformer.from_crs('EPSG:4326', CRS, always_xy=True)
 TO_WGS84 = Transformer.from_crs(CRS, 'EPSG:4326', always_xy=True)
 GEOD = Geod(ellps='WGS84')
