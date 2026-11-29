@@ -1,0 +1,24 @@
+{
+  "verified_at_utc": "2026-11-29T04:23:28.405585+00:00",
+  "build_id": "01020680a51c1d84148003abc2813edc8fa0806e2ee99025abc41a5a0e45a682",
+  "code_tests": 13,
+  "browser_checks": 25,
+  "source_rows_reconciled": 24212,
+  "independent_overlay_checks": 35,
+  "geodesic_sample_rows": 100,
+  "gpkg_layers_roundtripped": 4,
+  "relationship_rows": 14258,
+  "screenshots": 7,
+  "recording_seconds": 9.8,
+  "pdf_pages": 2,
+  "visual_review": "Desktop, mobile, source quality and tiny-contact screenshots inspected; both PDF pages rendered with Poppler and inspected.",
+  "review_fix": "Independent review found positive relationship lengths could round to zero. Full positive relationship precision and explicit overlap flags now preserve numerical contacts before reporting rounding; a sliver regression test passes.",
+  "scope": "Real City of Calgary source data; local Python/Leaflet execution. No native ArcGIS/FME/QGIS execution claim. CI tracked separately on the published commit.",
+  "component_sha256": {
+    "tests/browser-validation.json": "e75e072a1da395e9ef4b23dcafd8dfc428cb667235c745cd8584169150c69e28",
+    "tests/reference-validation.json": "01f909f8102cb56840cad1e2f06ac91d998b938604a4183b452fda2e93a72e8a",
+    "reports/build-manifest.json": "5e049d5d206621aa7523a2fe759c007ab38233038d2ffab282a17391af2e7d7a",
+    "reports/map-review.pdf": "94777ec53a677a3ae27762b5db294848ce518bede65050524aa057d85697a08e",
+    "docs/recordings/walkthrough.mp4": "30c396e001bb8bae35cb9381dd0318a48e8e9aafd594d149d2c87790f32a436d"
+  }
+}

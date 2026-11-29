@@ -1,0 +1,42 @@
+{
+  "browser": "msedge",
+  "checks_passed": 25,
+  "checks": [
+    "Accepted park cohort displayed",
+    "Map canvas renders",
+    "Search selects exact park",
+    "Selected park has source lineage",
+    "Selected park encoded in URL",
+    "Pathway layer control updates",
+    "Natural-area layer toggles",
+    "Actual downloaded record matches selected source",
+    "Downloaded record identifies measurement CRS",
+    "Selection survives URL reload",
+    "Quality dialog reports exclusions",
+    "Union measurement explanation visible",
+    "Keyboard Escape dismisses dialog",
+    "Empty search has clear result",
+    "Natural overlap filter has646 records including tiny contacts",
+    "Tiny positive contact is distinguished from rounded zero",
+    "Desktop has no horizontal overflow",
+    "Server denies /.venv/pyvenv.cfg",
+    "Server denies HEAD /.venv/pyvenv.cfg",
+    "Server denies /data/source-manifest.json",
+    "Server denies HEAD /data/source-manifest.json",
+    "No external runtime requests",
+    "No desktop JavaScript errors",
+    "Mobile has no horizontal overflow",
+    "Mobile park detail can open"
+  ],
+  "javascript_errors": [],
+  "screenshots": {
+    "bowness-detail.png": "924d9cc64f175c64dd5865233ec63231b3f14e9612c763beb2be0c4541b26b19",
+    "city-overview.png": "4f741d9480ce0ef5795c9ffcc4babcea366e23e5d55cba1eb22a50171998997c",
+    "mobile-detail.png": "21d57887b3c3461970bc6253fb20f21560297f9e33cc551cf1a34d56d3c5f879",
+    "mobile-map.png": "850605979b0dcb727dd29d7ca8053dbf9be5a23f6dea8c6727301db39ea94c7d",
+    "natural-area-filter.png": "2fec0a3fe4b7c3cdebab17f7e105aea5de335cba9d24aa862154a7b36cc7dfe3",
+    "source-quality.png": "bb8a42e7a421d2d9d5d4014b561881b38541a05cc5882560b784f6d8a3276ea6",
+    "subprecision-contact.png": "ac337fcb472abb6ef73e034299213bf7deaddee9f1959288ef816b1af5ef4630"
+  },
+  "recording_kind": "Actual automated browser interactions; not manual development footage"
+}

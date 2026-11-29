@@ -1,0 +1,75 @@
+{
+  "status": "pass",
+  "method": "Raw JSON and GeoPackage full-row reconciliation; 32 evenly spaced park overlays plus all natural-area contacts below reporting precision, without spatial index or project helpers.",
+  "shared_dependency_limit": "GEOS and PROJ remain shared dependencies; fixture tests supply manually derived boundary cases.",
+  "source_rows": 24212,
+  "controls": {
+    "parks": {
+      "source": 3351,
+      "accepted": 3213,
+      "excluded": 138,
+      "reasons": {
+        "invalid_geometry": 7,
+        "outside_active_cohort": 131
+      }
+    },
+    "pathways": {
+      "source": 20210,
+      "accepted": 17786,
+      "excluded": 2424,
+      "reasons": {
+        "outside_active_cohort": 2424
+      }
+    },
+    "natural_areas": {
+      "source": 651,
+      "accepted": 610,
+      "excluded": 41,
+      "reasons": {
+        "outside_active_cohort": 35,
+        "invalid_geometry": 6
+      }
+    }
+  },
+  "sampled_parks": [
+    "row-22uf-7p2d~7fda",
+    "row-2f7q_7hai.9gmg",
+    "row-33aa~9x9j_5eys",
+    "row-453p.tjpj-fx4f",
+    "row-53ut_u8jf.7m93",
+    "row-64j6-zaam_q7si",
+    "row-76im.iuh4.pxp7",
+    "row-85tk.hcmv.8z74",
+    "row-996w_87v6.7g4m",
+    "row-a9fj_tn8j-s54s",
+    "row-bcdg_ti39-vbtg",
+    "row-c9uu-9ha2.u6ju",
+    "row-d77r-kami_bgny",
+    "row-e5v2~uxir.mhfw",
+    "row-f8hw.kdn4~49hd",
+    "row-g8kv_jvd8.zj7h",
+    "row-h9ws-va42-3uba",
+    "row-i7jm~r3ui.3fdz",
+    "row-izw4~c225~2ij3",
+    "row-jyum.evc2~usn8",
+    "row-m2af-9wye_9a2b",
+    "row-n5d8~qnbf~5ar8",
+    "row-p39w.wpdg_pg7d",
+    "row-q3v3_zd3c-a9hp",
+    "row-r6rt.ntkm~ur8c",
+    "row-rem7.iu3p_h7k7",
+    "row-s9hx_eytq_rx99",
+    "row-t3va-eva6-aetk",
+    "row-tck7-hufh-9vzk",
+    "row-ujpr_nmuz.g3vd",
+    "row-vs27_6d6c-jr4w",
+    "row-wr5v~qirh-ve72",
+    "row-xkms.94ki.w4vk",
+    "row-ywmy-uszs~pzqm",
+    "row-zznx~qhki~9t7h"
+  ],
+  "subprecision_natural_contacts": 3,
+  "all_accepted_geometries_match_projected_raw_sources": true,
+  "relationship_rows": 14258,
+  "unique_inside_metres": 843733.2611958383
+}

@@ -1,0 +1,24 @@
+{
+  "build_id": "01020680a51c1d84148003abc2813edc8fa0806e2ee99025abc41a5a0e45a682",
+  "artifacts": {
+    "analysis.json": {
+      "sha256": "ecb24cecfd206c9d8d69221390b9665df5fa1e0ea1d9b3a2e9015481ab50643f",
+      "bytes": 2326783
+    },
+    "map-data.json": {
+      "sha256": "298f790731a77f7f6193d670a20f46a0b0a31b45f5167e9dbec139c9e93818e8",
+      "bytes": 9482046
+    },
+    "park-metrics.csv": {
+      "sha256": "40284ca40a29e9f5a86dd0a8d1ad905db43231d13951a3247444e0368c479f71",
+      "bytes": 561816
+    },
+    "spatial-review.gpkg": {
+      "sha256": "49523e9f4d1012124379bf15afb86f5415261c3c8a8f591274716a140b5f924a",
+      "bytes": 38887424
+    }
+  },
+  "roundtrip_layers_verified": 4,
+  "relation_rows": 14258,
+  "display_simplification_metres": 2
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calgary Spatial Review</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><strong>CALGARY</strong><span>Spatial review</span></div><nav aria-label="Review sections"><button id="map-tab" class="active">Map</button><button id="quality-tab">Source quality</button><a href="/reports/map-review.pdf" target="_blank" rel="noopener">Map report</a></nav></header>
+<main>
+<aside id="catalog"><div class="catalog-heading"><p class="eyebrow">PARKS / PATHWAYS / NATURAL AREAS</p><h1>Mapped intersections</h1><p id="source-date">Loading verified source snapshot</p></div>
+<label class="search-label" for="search">Find a park or community</label><input id="search" type="search" placeholder="Try Bowness or Nose Hill" autocomplete="off">
+<div class="filters"><label for="cohort">Show</label><select id="cohort"><option value="all">All accepted parks</option><option value="pathways">Mapped pathway overlap</option><option value="natural">Natural-area overlap</option><option value="none">No mapped pathway overlap</option></select></div>
+<div class="list-header"><span id="result-count">—</span><span>Pathway length</span></div><div id="park-list" role="list" aria-label="Park results"></div>
+<div class="catalog-footer"><a href="/reports/spatial-review.gpkg" download>GeoPackage</a><a href="/reports/park-metrics.csv" download>Metric CSV</a><span>WGS84 / UTM 11N measurements</span></div></aside>
+<section class="map-workspace" aria-label="Spatial map"><div id="map" aria-label="Map of accepted Calgary parks and pathways"></div>
+<div class="map-tools"><button id="reset-map">City extent</button><button id="show-details">Park details</button></div>
+<div class="legend" aria-label="Map layers"><label><input id="paths-layer" type="checkbox" checked><i class="line"></i>Pathways</label><label><input id="natural-layer" type="checkbox" checked><i class="natural"></i>Natural areas</label><span><i class="park"></i>Park polygons</span></div>
+<section id="details" class="details" aria-labelledby="detail-title"><button id="close-details" class="close" aria-label="Close park details">×</button><p id="detail-community" class="eyebrow"></p><h2 id="detail-title">Select a park</h2><p id="detail-type"></p><dl id="detail-metrics"></dl><div class="overlap-track"><span id="overlap-fill"></span></div><p id="overlap-note"></p><p class="detail-boundary">Mapped overlap describes geometry. It does not establish an entrance, a connected route or accessibility.</p><button id="export-park">Export selected record</button><details><summary>Source lineage</summary><p id="source-id" class="mono"></p><p id="source-hash" class="mono"></p></details></section>
+<div class="map-note">City of Calgary open data · Display simplified by 2 m · No external basemap</div>
+</section>
+</main>
+<dialog id="quality-dialog"><div class="dialog-head"><div><p class="eyebrow">INGESTION AND MEASUREMENT</p><h2>Source quality</h2></div><button id="close-quality" class="close" aria-label="Close source quality">×</button></div><div id="quality-content"></div></dialog>
+<div id="error" role="alert" hidden></div><script src="vendor/leaflet.js"></script><script src="app.js"></script></body></html>

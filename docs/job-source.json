@@ -1,0 +1,12 @@
+{
+  "employer": "Onterris",
+  "title": "Junior GIS Analyst",
+  "requisition": "R9037",
+  "job_url": "https://onterris.wd1.myworkdayjobs.com/ONT/job/CAN-Alberta-Calgary/Junior-GIS-Analyst_R9037",
+  "verified_date_utc": "2026-11-29",
+  "verification": "Live official Workday page rendered the full posting, requisition and Apply button in a browser.",
+  "location": "Calgary is explicitly listed, with other Canadian locations. Work arrangement was not established.",
+  "seniority_note": "Junior; 1-3 years requested. A portfolio is not a substitute for the experience requirement.",
+  "summary": "GIS analysis, spatial data processing, GIS databases, cartography, quality control, and automation with Python or SQL to support multidisciplinary project work. The posting also names commercial GIS/design tooling.",
+  "project_scope": "Independent analysis of City of Calgary municipal geometry using Python, GeoPandas, Shapely, PROJ, SQLite/GeoPackage and Leaflet. No employer data, affiliation, ArcGIS, FME or AutoCAD execution is claimed."
+}

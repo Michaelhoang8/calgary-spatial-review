@@ -1,0 +1,83 @@
+{
+  "provider": "The City of Calgary",
+  "licence_url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+  "started_at_utc": "2026-11-29T03:44:51.427119+00:00",
+  "source_crs": "EPSG:4326",
+  "layers": {
+    "parks": {
+      "dataset": "g9tt-m7s3",
+      "catalogue": "g9tt-m7s3",
+      "geometry": "the_geom",
+      "fields": [
+        "globalid_guid",
+        "asset_cd",
+        "official_park_name",
+        "site_name",
+        "community_name",
+        "city_park_typology",
+        "life_cycle_status",
+        "is_park",
+        "site_area_sqm",
+        "the_geom"
+      ],
+      "catalogue_url": "https://data.calgary.ca/d/g9tt-m7s3",
+      "request_url": "https://data.calgary.ca/resource/g9tt-m7s3.json?%24select=%3Aid+as+source_row_id%2Cglobalid_guid%2Casset_cd%2Cofficial_park_name%2Csite_name%2Ccommunity_name%2Ccity_park_typology%2Clife_cycle_status%2Cis_park%2Csite_area_sqm%2Cthe_geom&%24order=%3Aid&%24limit=40000",
+      "metadata_url": "https://data.calgary.ca/api/views/g9tt-m7s3.json",
+      "row_count": 3351,
+      "response_bytes": 17097084,
+      "response_sha256": "990db48a9cfc5468cc7d1d6917902d7280aa05170e5a6d762600c5d242298832",
+      "compressed_sha256": "73c23b5d5805e5bbdc81441457054325b9b88baa7444a82d8c259149f9c32c2d",
+      "file": "data/raw/parks-990db48a9cfc5468cc7d1d6917902d7280aa05170e5a6d762600c5d242298832.json.gz",
+      "publisher_updated_at": 1795108550,
+      "retrieved_at_utc": "2026-11-29T03:45:08.213237+00:00",
+      "description": "This dataset contains Parks inside the City of Calgary. The data represents Parks and Open Spaces (P&OS) BU site polygons that have been filtered to only show publicly accessible Park locations. This dataset contains Parks inside the City of Calgary. The data represents Parks and Open Spaces (P&OS) BU site polygons that have been filtered to only show publicly accessible Park locations."
+    },
+    "pathways": {
+      "dataset": "qndb-27qm",
+      "catalogue": "grtb-2v3j",
+      "geometry": "the_geom",
+      "fields": [
+        "asset_cd",
+        "asset_type",
+        "material",
+        "life_cycle_status",
+        "operational",
+        "the_geom"
+      ],
+      "catalogue_url": "https://data.calgary.ca/d/grtb-2v3j",
+      "request_url": "https://data.calgary.ca/resource/qndb-27qm.json?%24select=%3Aid+as+source_row_id%2Casset_cd%2Casset_type%2Cmaterial%2Clife_cycle_status%2Coperational%2Cthe_geom&%24order=%3Aid&%24limit=40000",
+      "metadata_url": "https://data.calgary.ca/api/views/qndb-27qm.json",
+      "row_count": 20210,
+      "response_bytes": 12061277,
+      "response_sha256": "6fa8f4d70ea0188dc47b30f1afcbbf93e33b0a10dca9be492d0633b2e5f503b4",
+      "compressed_sha256": "a8b237b08ab6a98c631fa4d0bc10943a2761376220547cc646eb422025957843",
+      "file": "data/raw/pathways-6fa8f4d70ea0188dc47b30f1afcbbf93e33b0a10dca9be492d0633b2e5f503b4.json.gz",
+      "publisher_updated_at": 1795702578,
+      "retrieved_at_utc": "2026-11-29T03:45:18.422429+00:00",
+      "description": "The Calgary Pathways dataset identifies regional and local pathways that offer connectivity throughout the City.The map is also available in the following formats: paper hardcopy, electronic, and the CITYonline interactive map.\r\n\r\n If you’re interested in data relating to Calgary’s bikeways, The City of Calgary’s Pathways and Bikeways app is available for iPhone, iPod and iPad devices and will provide you with information regarding all City of Calgary bikeways. You can find this app in The City's mobile apps page."
+    },
+    "natural_areas": {
+      "dataset": "szzc-mugz",
+      "catalogue": "icxc-6yk3",
+      "geometry": "multipolygon",
+      "fields": [
+        "natural_area_name",
+        "asset_type",
+        "life_cycle_status",
+        "multipolygon"
+      ],
+      "catalogue_url": "https://data.calgary.ca/d/icxc-6yk3",
+      "request_url": "https://data.calgary.ca/resource/szzc-mugz.json?%24select=%3Aid+as+source_row_id%2Cnatural_area_name%2Casset_type%2Clife_cycle_status%2Cmultipolygon&%24order=%3Aid&%24limit=40000",
+      "metadata_url": "https://data.calgary.ca/api/views/szzc-mugz.json",
+      "row_count": 651,
+      "response_bytes": 6805826,
+      "response_sha256": "7d595374955abef632491415a8e8ae98bec5ac5e842b3ae0607ce2e908705bbd",
+      "compressed_sha256": "3e3ccb1d2c185da5cd799e1b792fe0ed7ce6d8b96aa26fa9625159294e0a3557",
+      "file": "data/raw/natural_areas-7d595374955abef632491415a8e8ae98bec5ac5e842b3ae0607ce2e908705bbd.json.gz",
+      "publisher_updated_at": 1795361885,
+      "retrieved_at_utc": "2026-11-29T03:45:31.397504+00:00",
+      "description": "Administrative grouping of Habitat polygons into Natural areas maintained by Calgary Parks or located on lands under Calgary Parks Stewardship."
+    }
+  },
+  "finished_at_utc": "2026-11-29T03:45:31.397516+00:00"
+}
