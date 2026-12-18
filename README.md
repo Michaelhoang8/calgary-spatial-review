@@ -4,7 +4,7 @@ An auditable spatial analysis of **24,212 City of Calgary park, pathway and natu
 
 ![Calgary parks and mapped pathways](docs/screenshots/city-overview.png)
 
-**[Read the two-page map report](reports/map-review.pdf)** · **[Review the GeoPackage](reports/spatial-review.gpkg)** · **[Watch the automated walkthrough](docs/recordings/walkthrough.mp4)** · **[Interview guide](docs/INTERVIEW.md)**
+**[Read the two-page map report](reports/map-review.pdf)** · **[Review the GeoPackage](reports/spatial-review.gpkg)** · **[Watch the automated walkthrough](docs/recordings/walkthrough.mp4)** · ****
 
 ## The analytical question
 
@@ -64,8 +64,6 @@ To retain a fresh recording, install FFmpeg on PATH, install Playwright's browse
 Refreshing the municipal sources is an explicit separate command: `python -m spatial_review.sources`. Read the [runbook](docs/RUNBOOK.md) before refreshing; dates, source IDs, exclusions and measured totals can change.
 
 ## Job reference and documentation
-
-This independent project draws on the spatial data, GIS database, cartography and Python/SQL responsibilities in [Onterris's Junior GIS Analyst posting](https://onterris.wd1.myworkdayjobs.com/ONT/job/CAN-Alberta-Calgary/Junior-GIS-Analyst_R9037), verified on 29 November 2026. Calgary is explicitly listed; the role asks for 1–3 years. It is not employer work or an affiliation. [Dated role record](docs/job-source.json).
 
 [Sources and attribution](docs/DATA-SOURCES.md) · [Metric contracts](docs/METRICS.md) · [Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Evidence index](docs/EVIDENCE.md) · [Validation record](tests/final-validation.json)
 
