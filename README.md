@@ -63,7 +63,7 @@ To retain a fresh recording, install FFmpeg on PATH, install Playwright's browse
 
 Refreshing the municipal sources is an explicit separate command: `python -m spatial_review.sources`. Read the [runbook](docs/RUNBOOK.md) before refreshing; dates, source IDs, exclusions and measured totals can change.
 
-## Job reference and documentation
+## Documentation and licensing
 
 [Sources and attribution](docs/DATA-SOURCES.md) · [Metric contracts](docs/METRICS.md) · [Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Evidence index](docs/EVIDENCE.md) · [Validation record](tests/final-validation.json)
 
