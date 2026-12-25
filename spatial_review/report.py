@@ -15,7 +15,7 @@ from reportlab.pdfgen import canvas
 from .sources import ROOT
 from .build import verify
 
-INK='#173f42'; TEAL='#006a65'; MUTED='#5b7270'; PALE='#eaf1ed'
+INK='#1c1a18'; TEAL='#c4161c'; MUTED='#4b4640'; PALE='#eaf1ed'
 
 def wrapped(c, text, x, y, width=95, size=10, leading=15, color=MUTED):
     c.setFillColor(HexColor(color)); c.setFont('Helvetica',size)
@@ -26,17 +26,17 @@ def wrapped(c, text, x, y, width=95, size=10, leading=15, color=MUTED):
 def make_report():
     verify(ROOT/'reports')
     data=json.loads((ROOT/'reports/analysis.json').read_text())
-    snapshot_date=datetime.fromisoformat(data['sources']['parks']['retrieved_at_utc']).strftime('%d %b %Y').upper()
+    snapshot_date=datetime.fromisoformat(data['sources']['parks']['retrieved_at_utc']).strftime('%B %d, %Y')
     database=ROOT/'reports/spatial-review.gpkg'
     parks=gpd.read_file(database,layer='park_metrics')
     paths=gpd.read_file(database,layer='pathways')
     natural=gpd.read_file(database,layer='natural_areas')
     target=ROOT/'runtime/report';target.mkdir(parents=True,exist_ok=True)
     fig,ax=plt.subplots(figsize=(8.6,6.9),dpi=180)
-    fig.patch.set_facecolor('#f3f7f4');ax.set_facecolor('#f3f7f4')
-    natural.plot(ax=ax,color='#c3d59d',edgecolor='none',alpha=.8)
-    parks.plot(ax=ax,color='#76b7a3',edgecolor='#397c6d',linewidth=.13,alpha=.7)
-    paths.plot(ax=ax,color='#396f82',linewidth=.25,alpha=.75)
+    fig.patch.set_facecolor('#ffffff');ax.set_facecolor('#ffffff')
+    natural.plot(ax=ax,color='#d9c878',edgecolor='none',alpha=.8)
+    parks.plot(ax=ax,color='#9bd48f',edgecolor='#2f7d3b',linewidth=.13,alpha=.7)
+    paths.plot(ax=ax,color='#c4161c',linewidth=.3,alpha=.75)
     bounds=parks.total_bounds;x0,y0,x1,y1=bounds
     ax.set_xlim(x0-1500,x1+1500);ax.set_ylim(y0-1000,y1+1500);ax.set_aspect('equal');ax.set_axis_off()
     sx=x0+1800;sy=y0+1700;ax.plot([sx,sx+5000],[sy,sy],color=INK,lw=2);ax.text(sx+2500,sy+500,'5 km',ha='center',fontsize=8,color=INK)
@@ -50,31 +50,31 @@ def make_report():
         if len(used)==3:break
     fig.subplots_adjust(0,0,1,1);fig.savefig(target/'overview.png',facecolor=fig.get_facecolor());plt.close(fig)
     output=ROOT/'reports/map-review.pdf';c=canvas.Canvas(str(output),pagesize=(612,792),invariant=1)
-    c.setTitle('Calgary parks and mapped pathways - spatial review');c.setAuthor('Independent portfolio analysis')
+    c.setTitle('Parks and paths of Calgary');c.setAuthor('Michael Hoang')
     def header(page,title):
         c.setFillColor(HexColor(INK));c.rect(0,744,612,48,fill=1,stroke=0)
-        c.setFillColor(HexColor('#ffffff'));c.setFont('Helvetica-Bold',11);c.drawString(36,764,'CALGARY / SPATIAL REVIEW')
-        c.setFont('Helvetica',9);c.drawRightString(576,764,f'{snapshot_date}  /  {page}')
+        c.setFillColor(HexColor('#ffffff'));c.setFont('Helvetica-Bold',11);c.drawString(36,764,'Parks and paths of Calgary')
+        c.setFont('Helvetica',9);c.drawRightString(576,764,f'{snapshot_date}, page {page} of 2')
         c.setFillColor(HexColor(INK));c.setFont('Helvetica',25);c.drawString(36,710,title)
     def footer():
         c.setStrokeColor(HexColor('#cfddd6'));c.line(36,43,576,43)
-        c.setFont('Helvetica',8);c.setFillColor(HexColor(MUTED));c.drawString(36,29,'City of Calgary open data | EPSG:32611 | Independent portfolio analysis')
-    header(1,'Parks and mapped pathways')
-    wrapped(c,'Active, valid source geometry. Line intersections include coincident boundaries; they do not establish park entrances, route connectivity or accessibility.',36,687,108,9,13)
+        c.setFont('Helvetica',8);c.setFillColor(HexColor(MUTED));c.drawString(36,29,'City of Calgary open data. The city has not checked or approved this.')
+    header(1,'How much path is in the parks?')
+    wrapped(c,'Every park, path and natural area the city lists as active. A path that crosses a park does not mean there is an entrance, or that it joins up with anything.',36,687,108,9,13)
     c.drawImage(ImageReader(target/'overview.png'),36,213,width=540,height=433,preserveAspectRatio=True,anchor='c')
-    for x,color,label in [(36,'#76b7a3','Park polygons'),(214,'#c3d59d','Natural areas'),(385,'#396f82','Mapped pathways')]:
+    for x,color,label in [(36,'#9bd48f','Parks'),(214,'#d9c878','Natural areas'),(385,'#c4161c','Paths')]:
         c.setFillColor(HexColor(color));c.rect(x,190,16,6,fill=1,stroke=0);c.setFont('Helvetica',9);c.setFillColor(HexColor(INK));c.drawString(x+23,188,label)
     s=data['summary'];c.setFillColor(HexColor(TEAL));c.setFont('Helvetica',26)
     for x,value in [(36,f"{s['active_parks']:,}"),(224,f"{s['parks_with_mapped_pathways']:,}"),(412,f"{s['unique_pathway_length_inside_parks_m']/1000:,.2f} km")]:c.drawString(x,145,value)
     c.setFont('Helvetica',9);c.setFillColor(HexColor(MUTED))
-    for x,label in [(36,'accepted active park polygons'),(224,'with positive mapped line overlap'),(412,'unique linework within park union')]:c.drawString(x,127,label)
-    wrapped(c,'The footprint combines source layers published on different dates. It is a spatial inventory, not a field survey or an accessibility assessment. Natural areas are administrative groupings, not a measure of ecological condition.',36,100,112,9,13)
-    footer();c.showPage();header(2,'Measurement and source review')
-    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,670,'One citywide total, without double counting')
-    y=wrapped(c,f"Summing each park's pathway length gives {s['sum_of_park_pathway_lengths_m']/1000:,.3f} km. Dissolving all pathway and park geometry before intersecting gives {s['unique_pathway_length_inside_parks_m']/1000:,.3f} km. The {s['sum_minus_union_m']:,.1f} m difference is shared geometry plus sub-metre reporting rounding. Use the union total for a citywide statement.",36,645,98,10,15)
-    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,y-18,'Source control totals')
+    for x,label in [(36,'parks'),(224,'of them have a path inside'),(412,'of path inside parks, counted once')]:c.drawString(x,127,label)
+    wrapped(c,'The city updates each map on its own schedule, so they do not all show the same day. Nobody walked these paths to check. A natural area is a label the city uses, not a grade for how healthy it is.',36,100,112,9,13)
+    footer();c.showPage();header(2,'Counting, and what was left out')
+    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,670,'Count each path once')
+    y=wrapped(c,f"Add up the path in every park and you get {s['sum_of_park_pathway_lengths_m']/1000:,.3f} km. Count each bit of path once and it is {s['unique_pathway_length_inside_parks_m']/1000:,.3f} km. The {s['sum_minus_union_m']:,.1f} m between them is path that lies in two overlapping parks. Use the smaller number for the whole city.",36,645,98,10,15)
+    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,y-18,'What was used')
     y-=45
-    for x,label in [(36,'Layer'),(276,'Retrieved'),(380,'Accepted'),(486,'Excluded')]:c.setFont('Helvetica-Bold',10);c.drawString(x,y,label)
+    for x,label in [(36,'City file'),(276,'Records'),(380,'Used'),(486,'Left out')]:c.setFont('Helvetica-Bold',10);c.drawString(x,y,label)
     y-=25
     for name,q in data['quality'].items():
         c.setFont('Helvetica',11);c.setFillColor(HexColor(INK))
@@ -82,16 +82,16 @@ def make_report():
         y-=25
     invalid=sum(row['reason'].startswith('invalid_geometry') for row in data['excluded'])
     inactive=sum(row['reason']=='outside_active_cohort' for row in data['excluded'])
-    y=wrapped(c,f'{invalid:,} invalid geometries are excluded without automatic repair. Another {inactive:,} records are outside the ACTIVE cohort. Every excluded record retains its reason, exact source row ID and hash. All source records reconcile to accepted or excluded records.',36,y-8,98,10,15)
-    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,y-20,'Verification and interpretation')
-    y=wrapped(c,f"All measurements use full-resolution WGS84 / UTM zone 11N geometry in metres. GeoPackage round trips retain coordinates and enforce park-to-pathway foreign keys. An independent geodesic comparison across 100 pathway records found a maximum planar-length difference of {data['geodesic_check']['max_relative_difference']*100:.4f}%. This is a numerical check, not an estimate of source positional accuracy.",36,y-44,98,10,15)
+    y=wrapped(c,f'{invalid:,} shapes are broken, like outlines that cross themselves. They were left out, not guessed at. Another {inactive:,} records are not listed as active. Every one of them is in the download with the reason.',36,y-8,98,10,15)
+    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,y-20,'How it was measured')
+    y=wrapped(c,f"Everything is measured in metres on a flat grid made for this part of the world (UTM zone 11N). Measuring 100 paths on the curved Earth instead changes them by at most {data['geodesic_check']['max_relative_difference']*100:.4f}%. That checks the sums, not how carefully the city drew its maps.",36,y-44,98,10,15)
     tiny=sum(p['has_natural_overlap'] and p['natural_m2']==0 for p in data['parks'])
-    y=wrapped(c,f'Map display is simplified by 2 m. Unknown positional accuracy and mismatched source dates can affect edge intersections. {tiny} positive natural-area contacts are smaller than the 0.001 square-metre reporting precision and remain flagged for review. Numerical contact does not establish meaningful ecological overlap. Zero mapped overlap does not mean no real-world access.',36,y-8,98,10,15)
-    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,y-19,'Sources and reproducibility')
+    y=wrapped(c,f'A path drawn a metre to one side can land outside its park. {tiny} parks touch a natural area by less than 0.001 square metres, which is two outlines rubbing together, so they are flagged. A park with no path on the map may still have one on the ground.',36,y-8,98,10,15)
+    c.setFont('Helvetica',16);c.setFillColor(HexColor(TEAL));c.drawString(36,y-19,'Where the data is')
     y-=43
     for name,source in data['sources'].items():
-        y=wrapped(c,f"{name.replace('_',' ').title()}: {source['catalogue_url']} (data API {source['dataset']})",36,y,108,9,13)
-    y=wrapped(c,'Licence: data.calgary.ca/d/Open-Data-Terms/u45n-7awa. Download requests, exact source hashes, source dates, metric contracts and reproduction commands are retained in the repository. The GeoPackage and metric CSV support further GIS review.',36,y-8,112,9,13)
+        y=wrapped(c,f"{name.replace('_',' ').title()}: {source['catalogue_url']}",36,y,108,9,13)
+    y=wrapped(c,'Used under the City of Calgary Open Data Terms: data.calgary.ca/d/Open-Data-Terms/u45n-7awa',36,y-8,112,9,13)
     footer();c.save();print(output)
 
 if __name__=='__main__':make_report()

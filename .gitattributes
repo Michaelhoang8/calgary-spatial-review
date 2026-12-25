@@ -4,3 +4,7 @@
 *.pdf binary
 *.gpkg binary
 *.gz binary
+loose/fonts/*.txt -text
+web/fonts/*.txt -text
+*.webp binary
+*.woff2 binary

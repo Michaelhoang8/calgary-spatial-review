@@ -1,6 +1,27 @@
 # Calgary Spatial Review
 
-Two map projects. One asks what 35,746 stolen cars in New York City can tell you about the next one. The other measures how Calgary's parks, pathways and natural areas overlap.
+Maps are full of small mistakes that add up. This project finds the ones that matter in Calgary’s path map, and says which to check first.
+
+<p align="center"><img src="loose/film.webp" alt="A cork board with a map of Calgary’s paths. Pins mark where two pieces nearly touch. Red string ties five of them and the average connected length climbs" width="100%"></p>
+
+**Download the repo and open [`loose/index.html`](loose/index.html) in a browser.** Nothing to install.
+
+| Try this | What it does |
+| --- | --- |
+| **You have five bits of string** | The city’s 1,170 km of paths are in 3,718 pieces. Tie the five gaps that matter most. |
+| **The right 100 beat the easiest 2,000** | Joining the longest pieces first gets further with 100 gaps than closing the 2,000 shortest ones. |
+| **Where to look first** | A ranked list of every gap, with a map link for each. Mark what you find and download it as a spreadsheet, or load the first 100 into a map app on your phone. |
+
+There’s more in here: [what 35,746 stolen cars can tell you](#where-did-i-park) and [how much path is in each park](#parks-and-paths).
+
+<details>
+<summary>How it works, and its limits</summary>
+
+- [`loose/measure.py`](loose/measure.py) treats paths within 2 metres of each other as one piece, then finds the narrowest gap between every two pieces that come within 60 metres.
+- The score is the length of the piece you’d land on if you were dropped somewhere on a path at random. It starts at 3.1 km. The order takes the gap that raises it most, then looks again. A cleverer search might do a little better.
+- `python -m loose.measure` works it all out again, and `node loose/build.mjs` packs the page. The page redoes all 2,533 joins in JavaScript, and a test checks they match the Python ones.
+- A gap on the map isn’t always a gap on the ground. It could be a street to cross, a bridge that’s on another list, or a path nobody drew. That’s why the result is a list to check and not a list to build.
+</details>
 
 ## Where did I park?
 
@@ -29,73 +50,37 @@ Data: [Crime Open Database](https://osf.io/zyaqn/) by Matthew Ashby, from the sa
 
 </details>
 
-## Calgary parks and pathways
+## Parks and paths
 
-An auditable spatial analysis of **24,212 City of Calgary park, pathway and natural-area records**. Python validates the source geometry, measures overlaps in a projected coordinate system, and produces a relational GeoPackage, metric CSV, interactive map and cartographic report.
+<p align="center"><img src="docs/screenshots/parks.webp" alt="Bowness Park picked out in yellow on a map of parks and paths, with a note saying 3.63 km of path is inside" width="100%"></p>
 
-![Calgary parks and mapped pathways](docs/screenshots/city-overview.png)
+How much path is inside each of Calgary’s 3,213 parks? Search for one, see it on the map and download its numbers. There’s also a [two-page report](reports/map-review.pdf), a [spreadsheet](reports/park-metrics.csv) and a [map file](reports/spatial-review.gpkg) that opens in GIS software.
 
-**[Read the two-page map report](reports/map-review.pdf)** · **[Review the GeoPackage](reports/spatial-review.gpkg)** · **[Watch the automated walkthrough](docs/recordings/walkthrough.mp4)**
+- **1,773 parks** have a path inside.
+- **Count each path once.** Add up every park and you get 844.24 km. Some parks overlap, so the real total is 843.73.
+- **Nothing is quietly dropped.** 13 broken shapes and 2,590 records that aren’t active were left out, and every one is listed with the reason.
 
-## The analytical question
+It needs Python 3.13.
 
-Which accepted active park polygons intersect mapped pathways and administrative natural areas? How much do invalid geometry, source status and overlapping park boundaries change the answer?
-
-The retained snapshot was retrieved on **29 November 2026**. It contains real municipal geometry, not generated demonstration data. After explicit exclusions, the analysis retains 3,213 park polygons, 17,786 active/open pathway records and 610 natural-area records.
-
-| Finding | Measured result |
-|---|---:|
-| Parks with positive mapped pathway overlap | 1,773 |
-| Parks with positive natural-area contact | 646 |
-| Unique mapped pathway length inside the park union | 843.733 km |
-| Sum of individual parks' pathway lengths | 844.237 km |
-| Difference caused by shared geometry and reporting rounding | 503.775 m |
-| Invalid geometries excluded, without automatic repair | 13 |
-| Other records excluded from the active cohort | 2,590 |
-
-The union total prevents a pathway shared by overlapping park polygons from being counted twice. Three natural-area contacts are smaller than the 0.001 m² reporting precision; they remain explicitly flagged for review, leaving 643 with nonzero rounded area. Numerical contact does not establish meaningful ecological overlap. Overlap describes the source geometry; it does not establish entrances, accessibility, connected routes, ecological quality or legal status. A zero is not proof that real-world access is absent.
-
-## Inspect the work
-
-- **Map:** search by park, community or asset code; inspect exact source IDs and hashes; toggle layers; export the selected record; share a selection through its URL. No external tiles or runtime API calls are needed.
-- **GeoPackage:** four full-resolution spatial layers, 14,258 park/pathway relationship rows, uniqueness constraints, foreign keys and a measurement-contract table. It can be opened in GIS software; this project was executed with Python/GeoPandas, not ArcGIS or FME.
-- **Source QA:** all 24,212 rows reconcile to accepted or excluded records. Exclusions retain the original row ID, reason and canonical record hash. Source response bytes are compressed and hashed in the repository.
-- **Measurement:** WGS84 / UTM zone 11N, spatial-index candidate search, clipped/dissolved geometry, separate per-park and citywide totals, and a geodesic comparison on 100 source lines.
-- **Verification:** 13 focused geometry/publication tests, independent full-source/GeoPackage reconciliation, 35 brute-force overlay checks (32 representative parks plus all three tiny natural-area contacts), four GeoPackage round trips, and 25 browser checks including actual exported file content and denied server paths.
-
-![Selected Bowness Park geometry and source lineage](docs/screenshots/bowness-detail.png)
-
-## Run locally
-
-Requires Python 3.13. The frozen data and rendered outputs are included, so reviewing them needs no municipal API access.
-
-```powershell
-python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r requirements.txt
-.venv/Scripts/python.exe -m spatial_review.build --verify
-.venv/Scripts/python.exe -m spatial_review.serve
+```text
+pip install -r requirements.txt
+python -m spatial_review.serve
 ```
 
-Open `http://127.0.0.1:8797/web/`. On Linux/macOS, use `.venv/bin/python` in place of `.venv/Scripts/python.exe`.
+Then open http://127.0.0.1:8797/web/.
 
-```powershell
-# Rebuild from the committed, hash-checked source snapshot.
-.venv/Scripts/python.exe -m spatial_review.build
-.venv/Scripts/python.exe -m spatial_review.report
-.venv/Scripts/python.exe -m unittest discover -s tests -v
-.venv/Scripts/python.exe scripts/verify_reference.py
+<details>
+<summary>How it is checked, and its limits</summary>
 
-# Exercise the browser; Chromium installation is a one-time download.
-.venv/Scripts/python.exe -m playwright install chromium
-.venv/Scripts/python.exe scripts/capture_review.py --browser chromium --no-record
-```
+- `python scripts/verify_reference.py` rereads the city’s files with separate code and compares every shape. It also measures 35 parks the slow way.
+- `python -m spatial_review.build` rebuilds everything from the saved copies of the city’s files. Measuring is done on a flat grid in metres (UTM zone 11N), and 100 paths measured on the curved Earth differ by at most 0.02%.
+- `python scripts/check_map.py` clicks through the map in a real browser.
+- The exact rules are in [METRICS.md](spatial_review/METRICS.md).
+- A path that crosses a park doesn’t mean there’s an entrance. A natural area is a label the city uses, not a grade for how healthy it is.
+</details>
 
-To retain a fresh recording, install FFmpeg on PATH, install Playwright's browser/FFmpeg runtime and omit `--no-record`. The committed evidence was captured in Microsoft Edge through Playwright. Recordings show actual automated interactions, not a manual development session.
+## Where the data comes from
 
-Refreshing the municipal sources is an explicit separate command: `python -m spatial_review.sources`. Read the [runbook](docs/RUNBOOK.md) before refreshing; dates, source IDs, exclusions and measured totals can change.
+Parks, paths and natural areas: City of Calgary, copied November 29, 2026, under its [Open Data Terms](https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa). The city has nothing to do with this project. [`data/source-manifest.json`](data/source-manifest.json) lists the exact files.
 
-## Documentation and licensing
-
-[Sources and attribution](docs/DATA-SOURCES.md) · [Metric contracts](docs/METRICS.md) · [Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Evidence index](docs/EVIDENCE.md) · [Validation record](tests/final-validation.json)
-
-Code is MIT-licensed. City data and derived data remain subject to the [City of Calgary Open Data Terms](https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa). The City does not endorse this analysis. Leaflet's BSD licence is retained in `web/vendor/LEAFLET-LICENSE.txt`.
+Code is MIT. Fonts: Special Elite (Apache 2.0) and Zilla Slab (SIL Open Font License). The map uses [Leaflet](web/vendor/LEAFLET-LICENSE.txt).

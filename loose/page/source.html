@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The case of the loose ends</title>
+<meta name="description" content="Calgary's path map is in @@PIECES@@ pieces. Tie the right ones together with five bits of string.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c08c52'/%3E%3Cpath d='M8 9L24 23' stroke='%23c4161c' stroke-width='3'/%3E%3Ccircle cx='8' cy='9' r='5' fill='%23c4161c'/%3E%3Ccircle cx='24' cy='23' r='5' fill='%231d5fa8'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Elite;src:url(data:font/woff2;base64,@@TYPE@@) format("woff2")}
+@font-face{font-family:Zilla;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:500}
+@font-face{font-family:Zilla;src:url(data:font/woff2;base64,@@BOLD@@) format("woff2");font-weight:700}
+:root{--ink:#1c1a18;--red:#c4161c;--blue:#1d5fa8;--cork:#c08c52;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:500 20px/1.45 Zilla,serif;background:var(--cork)}
+.speck{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+h1,h2,.elite{font-family:Elite,monospace;font-weight:400;line-height:1.02;margin:0}
+h2{font-size:clamp(31px,4vw,50px);margin-bottom:.4em}
+p{margin:0 0 .75em;max-width:62ch}
+a{color:var(--blue)}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 22px 70px;display:grid;grid-template-columns:minmax(0,1fr);gap:46px}
+.card{background:var(--card);padding:34px 38px 30px;position:relative;box-shadow:0 3px 0 #0003,0 12px 22px #0003}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8b8b 0 12%,var(--red) 38%,#7d0a0f);box-shadow:3px 6px 5px #0005}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:42px;align-items:center}
+h1{font-size:clamp(46px,7vw,92px)}
+.note{background:#ffe773;transform:rotate(2.2deg);padding:28px 26px 20px}.note::before{background:radial-gradient(circle at 35% 30%,#9cc8ff 0 12%,var(--blue) 38%,#0b2d55)}
+.title{transform:rotate(-.7deg)}
+.board{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:30px;margin-top:20px}
+canvas{display:block;width:100%;background:#fff;cursor:pointer;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:12px}
+.meter{font-family:Elite,monospace;font-size:clamp(54px,6vw,80px);line-height:.95}
+.small{font-size:18px;color:#4b4640}
+#say{min-height:7.2em;margin:4px 0 0}
+#say b{font-weight:700}
+.a{color:#0b6e4f}.b{color:#b04a00}
+button{font:700 20px/1.1 Zilla,serif;background:var(--ink);color:#fff;border:0;padding:14px 20px 15px;cursor:pointer}
+button:hover:not(:disabled){background:var(--red)}button:disabled{background:#d8d4cf;color:#6a645d;cursor:default}
+.plain{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}.plain:hover:not(:disabled){background:#ffe773;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#chart{display:block;width:100%;margin-top:14px}#chart text{font:700 20px Zilla,serif;fill:var(--ink)}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:9px 12px 8px 0;border-bottom:1.5px solid #9fc0e0}th{font-weight:700;border-color:var(--red)}
+td:nth-child(-n+2){font-family:Elite,monospace;font-size:21px}
+select{font:500 18px Zilla,serif;padding:6px 8px;border:2px solid #8b857d;background:#fff;color:var(--ink);max-width:100%}
+@media(max-width:860px){body{font-size:19px}.wrap{padding:30px 12px 50px;gap:38px}.card{padding:28px 18px 22px}.top,.board{grid-template-columns:minmax(0,1fr);gap:30px}.board{gap:18px}#say{min-height:5em}.note{margin:0 16px}}
+</style>
+</head>
+<body>
+<svg class="speck" aria-hidden="true"><filter id="cork" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .38  0 0 0 0 .22  0 0 0 0 .08  0 0 0 1.5 -.62"/></filter><rect width="100%" height="100%" filter="url(#cork)"/></svg>
+<div class="wrap">
+  <header class="top"><div class="card title"><h1>The case of the loose ends</h1></div><div class="card note"><p>Calgary has @@KM@@ km of paths. On the city's own map they're in <b>@@PIECES@@ pieces</b>.</p><p>The longest you can follow without a break is @@LONGEST@@ km. Someone should look into it.</p></div></header>
+  <main style="display:contents">
+  <section class="card">
+    <h2>You have five bits of string</h2>
+    <p>Each pin is a spot where two pieces nearly touch. Tap one to see what it would join, then tie the five that matter most.</p>
+    <div class="board"><canvas id="map" width="1000" height="1140" tabindex="0" role="application" aria-label="Map of paths with pins where they nearly meet. Left and right move between pins. Enter ties the one you're on."></canvas>
+    <div class="side"><div><div class="meter" id="meter"></div><p class="small">Stand anywhere on a path. On average, this is how much of it joins up around you.</p></div><p id="say" aria-live="polite"></p><div class="row"><button id="tie" type="button" disabled>Tie it</button><button id="again" type="button" class="plain">Start over</button></div></div></div>
+  </section>
+  <section class="card">
+    <h2>The right 100 beat the easiest 2,000</h2>
+    <p>I found @@GAPS@@ spots where two pieces come within 60 metres. Starting with the shortest gaps feels productive, but most of them join one scrap to another. After 500 of those, the average has only gone from @@START@@ km to @@SHORTTEN@@.</p>
+    <p>Pick the gap between the two longest pieces every time and 100 are enough to reach @@HUNDRED@@ km. The shortest-first list takes about 2,000 to get to @@THOUSANDS@@.</p>
+    <svg id="chart" role="img" aria-label="Line chart. The best order climbs quickly. Shortest first stays flat until about a thousand gaps."></svg>
+  </section>
+  <section class="card">
+    <h2>Where to look first</h2>
+    <p>A loose end on the map isn't always a hole in the ground. It could be a street to cross, a bridge that's on another list, or a path nobody drew. Someone has to look, so here they are in order of what they'd be worth. Each length counts the joins above it.</p>
+    <div class="scroll"><table><thead><tr><th>First</th><th>Gap</th><th>It would join</th><th>Where</th><th>What did you find?</th></tr></thead><tbody id="list"></tbody></table></div>
+    <div class="row" style="margin-top:20px"><button id="csv" type="button">Download the list</button><button id="gpx" type="button" class="plain">Put the first 100 on my phone's map</button></div>
+    <p class="small" style="margin-top:14px">Your answers go in the download and stay in this browser. The phone file is a GPX, which most map and running apps open.</p>
+  </section>
+  <footer class="card">
+    <h2>Good to know</h2>
+    <p>Two paths count as one piece when they come within 2 metres. Only paths the city lists as active are included, not planned ones or ones just built. Gaps are measured in a straight line, so a short one can still have a river or a freeway in it.</p>
+    <p>The order takes the best next gap each time. A cleverer search might do a little better.</p>
+    <p>Paths: City of Calgary, <a href="https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa">Open Data Terms</a>, copied November 29, 2026. The city has nothing to do with this page.</p>
+  </footer>
+  </main>
+</div>
+<script>
+const MAP = @@MAP@@, ORDER = @@ORDER@@, PINS = @@PINS@@, LINES = @@LINES@@;
+@@CODE@@
+</script>
+</body>
+</html>

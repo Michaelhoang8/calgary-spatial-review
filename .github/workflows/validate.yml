@@ -13,25 +13,19 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Verify committed artifacts and source reconciliation
+      - name: Check the finished files against the city’s
         run: |
           python -m spatial_review.build --verify
           python -m unittest discover -s tests -v
           python scripts/verify_reference.py
-      - name: Rebuild from frozen raw source and verify independently
+      - name: Build it all again and check that too
         run: |
           python -m spatial_review.build --output runtime/ci-rebuild
           python scripts/verify_reference.py --reports runtime/ci-rebuild
-      - name: Exercise actual browser interactions
+      - name: Tie the loose ends
         run: |
+          node --test loose/*.test.mjs
           python -m playwright install --with-deps chromium
-          python scripts/capture_review.py --browser chromium --no-record
-      - name: Retain CI evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: spatial-validation
-          path: |
-            tests/browser-validation.json
-            docs/screenshots/*.png
-            runtime/browser-server.log
+          python loose/browser_check.py
+      - name: Click through the park map
+        run: python scripts/check_map.py
