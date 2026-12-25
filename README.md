@@ -1,10 +1,41 @@
 # Calgary Spatial Review
 
+Two map projects. One asks what 35,746 stolen cars in New York City can tell you about the next one. The other measures how Calgary's parks, pathways and natural areas overlap.
+
+## Where did I park?
+
+<p align="center"><img src="docs/screenshots/car-thefts.webp" alt="Cars parked under each hour of the day move as the way of guessing the hour changes, then a map of New York shows picked squares and the thefts that landed in them" width="100%"></p>
+
+When a car is stolen, the owner usually knows two things: when they last saw it and when they found it gone. This project uses those records from 2014 to 2017 to look for patterns in time and place.
+
+**Download the repo and open [`carthefts/index.html`](carthefts/index.html) in a browser.** Nothing to install. Pick 25 squares on the map, play 2017, and see how many thefts land in them.
+
+- **When?** Splitting the difference between the two times puts **39%** of thefts between midnight and 5 a.m. Sharing each theft across its whole gap makes it **30%**. Among the 11,737 thefts pinned down to within an hour, it's **27%**. The usual shortcut makes the night look worse than it is.
+- **Again?** The same spot sees about **10 times** the usual number of thefts on the same day, and still 1.4 times as many two to four weeks later. A few hundred metres away, almost nothing changes.
+- **Where next?** Watching last week's busiest squares caught **2.2%** of 2017's thefts. Watching the busiest since 2014 caught **5.1%**. Someone who already knew the whole year could have reached only **6.4%** by watching the same 25 squares throughout, so any map that claims to predict car theft deserves some doubt.
+
+<details>
+<summary>How it works, and what it can't tell you</summary>
+
+- **Time of day** shares one theft across the hours in its gap, in proportion to the minutes in each. Analysts call this aoristic analysis. Gaps longer than two days are left out, which keeps 30,245 of the 35,746 thefts.
+- **Repeats** counts pairs of thefts by distance and days apart, then shuffles the dates 199 times to see how many pairs luck would give (a Knox test).
+- **Where next** picks squares 500 metres wide using only earlier weeks, and scores them on 51 weeks of 2017.
+- `tests/test_carthefts.py` recomputes the hours, the pairs and the weekly picks in Python, without the JavaScript behind the page. It also checks that thefts scattered at random show no pattern.
+- Rebuild with `node carthefts/build.mjs`.
+
+Limits: these are reported thefts, so they show where thefts get reported. Locations are approximate, and "same spot" can mean the same block. Sharing a theft evenly across its gap is fair but still a guess. Thefts within an hour's gap may differ from the rest, so 27% is a comparison and not the true answer. Nothing here is about who took the cars.
+
+Data: [Crime Open Database](https://osf.io/zyaqn/) by Matthew Ashby, from the sample in his [crimedata](https://github.com/mpjashby/crimedata) package (MIT), based on New York City open data. Fonts: Sofia Sans, SIL Open Font License.
+
+</details>
+
+## Calgary parks and pathways
+
 An auditable spatial analysis of **24,212 City of Calgary park, pathway and natural-area records**. Python validates the source geometry, measures overlaps in a projected coordinate system, and produces a relational GeoPackage, metric CSV, interactive map and cartographic report.
 
 ![Calgary parks and mapped pathways](docs/screenshots/city-overview.png)
 
-**[Read the two-page map report](reports/map-review.pdf)** · **[Review the GeoPackage](reports/spatial-review.gpkg)** · **[Watch the automated walkthrough](docs/recordings/walkthrough.mp4)** · ****
+**[Read the two-page map report](reports/map-review.pdf)** · **[Review the GeoPackage](reports/spatial-review.gpkg)** · **[Watch the automated walkthrough](docs/recordings/walkthrough.mp4)**
 
 ## The analytical question
 
